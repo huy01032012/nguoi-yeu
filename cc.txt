@@ -1,0 +1,212 @@
+-- =================================================================
+-- SCRIPT AUTO FARM BERRY BLOX FRUITS (CLEAN LOADING BAR & MAIN UI)
+-- =================================================================
+
+local _G = _G or {}
+_G.AutoFarmBerry = false
+
+-- [ PHẦN 1: TẠO GIAO DIỆN LOADING BAR ]
+local LoadingGui = Instance.new("ScreenGui")
+local LoadingFrame = Instance.new("Frame")
+local LoadingLogo = Instance.new("ImageLabel")
+local LoadingTitle = Instance.new("TextLabel")
+local BarBackground = Instance.new("Frame")
+local BarProgress = Instance.new("Frame")
+
+LoadingGui.Name = "ScriptLoadingUI"
+LoadingGui.Parent = game.CoreGui
+
+LoadingFrame.Name = "LoadingFrame"
+LoadingFrame.Parent = LoadingGui
+LoadingFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+LoadingFrame.Position = UDim2.new(0.5, -175, 0.4, -50)
+LoadingFrame.Size = UDim2.new(0, 350, 0, 100)
+
+local roundLoading = Instance.new("UICorner")
+roundLoading.CornerRadius = UDim.new(0, 12)
+roundLoading.Parent = LoadingFrame
+
+LoadingLogo.Name = "LoadingLogo"
+LoadingLogo.Parent = LoadingFrame
+LoadingLogo.BackgroundTransparency = 1
+LoadingLogo.Position = UDim2.new(0.05, 0, 0.15, 0)
+LoadingLogo.Size = UDim2.new(0, 50, 0, 50)
+LoadingLogo.Image = "rbxassetid://108183942057904"
+
+local roundLogoLoad = Instance.new("UICorner")
+roundLogoLoad.CornerRadius = UDim.new(1, 0)
+roundLogoLoad.Parent = LoadingLogo
+
+LoadingTitle.Name = "LoadingTitle"
+LoadingTitle.Parent = LoadingFrame
+LoadingTitle.BackgroundTransparency = 1
+LoadingTitle.Position = UDim2.new(0.24, 0, 0.18, 0)
+LoadingTitle.Size = UDim2.new(0, 200, 0, 20)
+LoadingTitle.Font = Enum.Font.SourceSansBold
+LoadingTitle.Text = "Name : Quoc Huy"
+LoadingTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoadingTitle.TextSize = 18
+LoadingTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+BarBackground.Name = "BarBackground"
+BarBackground.Parent = LoadingFrame
+BarBackground.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+BarBackground.Position = UDim2.new(0.04, 0, 0.58, 0)
+BarBackground.Size = UDim2.new(0, 320, 0, 22)
+
+local roundBarBg = Instance.new("UICorner")
+roundBarBg.CornerRadius = UDim.new(0, 6)
+roundBarBg.Parent = BarBackground
+
+BarProgress.Name = "BarProgress"
+BarProgress.Parent = BarBackground
+BarProgress.BackgroundColor3 = Color3.fromRGB(0, 230, 0)
+BarProgress.Size = UDim2.new(0, 0, 1, 0)
+
+local roundBarProg = Instance.new("UICorner")
+roundBarProg.CornerRadius = UDim.new(0, 6)
+roundBarProg.Parent = BarProgress
+
+-- [ PHẦN 2: TẠO MENU CHÍNH ]
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local CloseButton = Instance.new("TextButton")
+local ToggleButton = Instance.new("TextButton")
+local Logo = Instance.new("ImageLabel")
+
+ScreenGui.Name = "BerryFarmUI"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Enabled = false 
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.4, 0, 0.4, 0)
+MainFrame.Size = UDim2.new(0, 300, 0, 200)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Title.Size = UDim2.new(1, 0, 0, 35)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "  Quoc Huy roblox"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 16
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+CloseButton.Name = "CloseButton"
+CloseButton.Parent = MainFrame
+CloseButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseButton.Position = UDim2.new(1, -35, 0, 0)
+CloseButton.Size = UDim2.new(0, 35, 0, 35)
+CloseButton.Font = Enum.Font.SourceSansBold
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 20
+
+Logo.Name = "CustomLogo"
+Logo.Parent = MainFrame
+Logo.BackgroundTransparency = 1
+Logo.Position = UDim2.new(0.05, 0, 0.25, 0)
+Logo.Size = UDim2.new(0, 70, 0, 70)
+Logo.Image = "rbxassetid://108183942057904"
+
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = MainFrame
+ToggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+ToggleButton.Position = UDim2.new(0.35, 0, 0.35, 0)
+ToggleButton.Size = UDim2.new(0, 160, 0, 45)
+ToggleButton.Font = Enum.Font.SourceSansBold
+ToggleButton.Text = "Status: OFF"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 85, 85)
+ToggleButton.TextSize = 18
+
+local function roundCorner(obj)
+    local uiCorner = Instance.new("UICorner")
+    uiCorner.CornerRadius = UDim.new(0, 8)
+    uiCorner.Parent = obj
+end
+roundCorner(MainFrame)
+roundCorner(ToggleButton)
+
+local roundMainLogo = Instance.new("UICorner")
+roundMainLogo.CornerRadius = UDim.new(1, 0)
+roundMainLogo.Parent = Logo
+
+-- [ PHẦN 3: ĐIỀU KHIỂN HIỆU ỨNG CHẠY THANH LOADING ]
+task.spawn(function()
+    local TweenService = game:GetService("TweenService")
+    local tweenInfo = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+    local tween = TweenService:Create(BarProgress, tweenInfo, {Size = UDim2.new(1, 0, 1, 0)})
+    
+    tween:Play()
+    tween.Completed:Wait() 
+    
+    task.wait(0.2)
+    LoadingGui:Destroy()    
+    ScreenGui.Enabled = true 
+end)
+
+-- [ PHẦN 4: LOGIC ĐIỀU KHIỂN VÀ FARM BERRY ]
+CloseButton.MouseButton1Click:Connect(function()
+    _G.AutoFarmBerry = false 
+    ScreenGui:Destroy() 
+end)
+
+ToggleButton.MouseButton1Click:Connect(function()
+    _G.AutoFarmBerry = not _G.AutoFarmBerry
+    if _G.AutoFarmBerry then
+        ToggleButton.Text = "Status: ON"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(46, 204, 113) 
+        ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    else
+        ToggleButton.Text = "Status: OFF"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60) 
+        ToggleButton.TextColor3 = Color3.fromRGB(255, 85, 85)
+    end
+end)
+
+local function getClosestBerry()
+    local closestBerry = nil
+    local shortestDistance = math.huge
+    local player = game.Players.LocalPlayer
+    
+    if not player.Character or not player.Character:FindFirstChild("HumanoidRootPart") then 
+        return nil 
+    end
+    
+    local playerPos = player.Character.HumanoidRootPart.Position
+
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if (obj:IsA("Tool") or obj:IsA("MeshPart") or obj:IsA("BasePart")) and obj.Name:lower():match("berry") then
+            local targetPart = obj:IsA("Tool") and obj:FindFirstChild("Handle") or obj
+            if targetPart and targetPart:IsA("BasePart") then
+                local distance = (playerPos - targetPart.Position).Magnitude
+                if distance < shortestDistance then
+                    shortestDistance = distance
+                    closestBerry = targetPart
+                end
+            end
+        end
+    end
+    return closestBerry
+end
+
+task.spawn(function()
+    while true do
+        task.wait(0.5)
+        if _G.AutoFarmBerry then
+            local target = getClosestBerry()
+            local player = game.Players.LocalPlayer
+            
+            if target and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                player.Character.HumanoidRootPart.CFrame = target.CFrame + Vector3.new(0, 2, 0)
+                task.wait(0.3)
+            end
+        end
+    end
+end)
